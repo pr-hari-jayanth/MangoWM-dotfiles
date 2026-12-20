@@ -1,0 +1,72 @@
+# Rendered to dunstrc by theme-switcher.sh. Edit dunstrc.template instead.
+
+[global]
+    monitor = 0
+    follow = mouse
+    width = 320
+    height = 300
+    origin = top-right
+    offset = 10x50
+    scale = 0
+    notification_limit = 10
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    indicate_hidden = yes
+    transparency = 0
+    separator_height = 0
+    padding = 12
+    horizontal_padding = 12
+    text_icon_padding = 8
+    frame_width = 1
+    frame_color = "@NORMAL@"
+    gap_size = 6
+    separator_color = frame
+    corner_radius = 0
+    sort = yes
+    font = JetBrainsMono Nerd Font 10
+    line_height = 0
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    word_wrap = yes
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+    icon_path = /usr/share/icons/gnome/16x16/status/:/usr/share/icons/gnome/16x16/devices/
+    sticky_history = yes
+    history_length = 20
+    dmenu = /usr/bin/rofi -dmenu -p dunst
+    browser = /usr/bin/firefox
+    always_run_script = true
+    mouse_left_click = close_current
+    mouse_middle_click = do_action
+    mouse_right_click = close_all
+    ignore_dbusclose = false
+
+[urgency_low]
+    background = "@BG@"
+    foreground = "@FG@"
+    timeout = 5
+    frame_color = "@LOW@"
+
+[urgency_normal]
+    background = "@BG@"
+    foreground = "@FG@"
+    timeout = 10
+    frame_color = "@NORMAL@"
+
+[urgency_critical]
+    background = "@BG@"
+    foreground = "@CRIT@"
+    timeout = 0
+    frame_color = "@CRIT@"

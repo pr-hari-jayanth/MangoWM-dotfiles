@@ -1,0 +1,46 @@
+/* Nord — mapped onto mechabar's catppuccin-style palette */
+
+/* Palette */
+@define-color rosewater    #d8dee9;
+@define-color flamingo     #d08770;
+@define-color pink         #b48ead;
+@define-color mauve        #b48ead;
+@define-color red          #bf616a;
+@define-color maroon       #bf616a;
+@define-color peach        #d08770;
+@define-color yellow       #ebcb8b;
+@define-color green        #a3be8c;
+@define-color teal         #8fbcbb;
+@define-color sky          #88c0d0;
+@define-color sapphire     #81a1c1;
+@define-color blue         #81a1c1;
+@define-color lavender     #88c0d0;
+@define-color text         #d8dee9;
+@define-color subtext1     #e5e9f0;
+@define-color subtext0     #b8c1d1;
+@define-color overlay2     #5c6a80;
+@define-color overlay1     #4c566a;
+@define-color overlay0     #434c5e;
+@define-color surface2     #434c5e;
+@define-color surface1     #3b4252;
+@define-color surface0     #434c5e;
+@define-color base         #3b4252;
+@define-color mantle       #333a47;
+@define-color crust        #2e3440;
+
+/* Base colors */
+@define-color accent       @sky;
+@define-color fg           @text;
+@define-color bg_0         @crust;
+@define-color bg_1         @mantle;
+@define-color bg_2         @base;
+@define-color bg_3         @surface0;
+@define-color border       @subtext0;
+@define-color shadow       shade(@bg_0, 0.75);
+
+/* States */
+@define-color warning      @yellow;
+@define-color critical     @red;
+@define-color charging     @green;
+@define-color bg_alt       @overlay0;
+@define-color fg_alt       alpha(@fg, 0.75);

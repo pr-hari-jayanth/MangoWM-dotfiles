@@ -1,0 +1,46 @@
+/* Black Boxxy — mapped onto mechabar's catppuccin-style palette */
+
+/* Palette */
+@define-color rosewater    #ffffff;
+@define-color flamingo     #b0b0b0;
+@define-color pink         #d500f9;
+@define-color mauve        #d500f9;
+@define-color red          #ff1744;
+@define-color maroon       #ff1744;
+@define-color peach        #ff9100;
+@define-color yellow       #ffea00;
+@define-color green        #00e676;
+@define-color teal         #00e5ff;
+@define-color sky          #00e5ff;
+@define-color sapphire     #00b8d4;
+@define-color blue         #2979ff;
+@define-color lavender     #00b8d4;
+@define-color text         #e0e0e0;
+@define-color subtext1     #ffffff;
+@define-color subtext0     #b0b0b0;
+@define-color overlay2     #2a2a2a;
+@define-color overlay1     #1a1a1a;
+@define-color overlay0     #1a1a1a;
+@define-color surface2     #2a2a2a;
+@define-color surface1     #0d0d0d;
+@define-color surface0     #1a1a1a;
+@define-color base         #0d0d0d;
+@define-color mantle       #050505;
+@define-color crust        #000000;
+
+/* Base colors */
+@define-color accent       @sky;
+@define-color fg           @text;
+@define-color bg_0         @crust;
+@define-color bg_1         @mantle;
+@define-color bg_2         @base;
+@define-color bg_3         @surface0;
+@define-color border       @overlay2;
+@define-color shadow       shade(@bg_0, 0.75);
+
+/* States */
+@define-color warning      @yellow;
+@define-color critical     @red;
+@define-color charging     @green;
+@define-color bg_alt       @overlay0;
+@define-color fg_alt       alpha(@fg, 0.75);

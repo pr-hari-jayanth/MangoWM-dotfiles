@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Open a NetworkManager TUI in a floating foot window.
+set -uo pipefail
+
+pick() {
+    local name cargo_bin
+    for name in "$@"; do
+        if command -v "$name" >/dev/null 2>&1; then
+            command -v "$name"
+            return 0
+        fi
+        cargo_bin="${CARGO_HOME:-$HOME/.cargo}/bin/$name"
+        if [[ -x $cargo_bin ]]; then
+            printf '%s' "$cargo_bin"
+            return 0
+        fi
+    done
+    return 1
+}
+
+tui=$(pick impala wlctl netpala nmtui) || {
+    notify-send "Wi-Fi" "No NetworkManager TUI found" --icon network-wireless
+    exit 1
+}
+
+[[ ${1:-} == "--print" ]] && { printf '%s\n' "$tui"; exit 0; }
+
+exec foot --app-id=waybar-tui --title="Wi-Fi" -e "$tui"

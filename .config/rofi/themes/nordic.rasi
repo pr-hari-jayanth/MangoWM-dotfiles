@@ -1,0 +1,116 @@
+/* Launcher theme. Colours come from colors.rasi (theme-switcher.sh). */
+@import "colors.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font 13";
+    background-color: var(bar-bg0);
+    text-color: var(bar-fg);
+}
+
+window {
+    background-color: var(bar-frame);
+    padding: 3px;
+    border-radius: 0px;
+    width: 680px;
+    location: north;
+    anchor: north;
+    y-offset: 16px;
+    x-offset: 0px;
+}
+
+mainbox {
+    background-color: var(bar-bg0);
+    padding: 0;
+    border-radius: 0px;
+    children: [inputbar, listview];
+}
+
+inputbar {
+    background-color: var(bar-bg1);
+    text-color: var(bar-fg);
+    padding: 10px 12px;
+    border-radius: 0px;
+    spacing: 8px;
+    children: [textbox-search, entry];
+}
+
+textbox-search {
+    background-color: transparent;
+    text-color: var(bar-accent);
+    size: 22px;
+    str: "";
+    vertical-align: 0.5;
+    padding: 0 2px;
+    expand: false;
+}
+
+entry {
+    background-color: transparent;
+    text-color: var(bar-fg);
+    placeholder-color: var(bar-muted);
+    placeholder: "Search apps...";
+}
+
+listview {
+    background-color: var(bar-bg0);
+    columns: 2;
+    spacing: 6px;
+    padding: 6px;
+    border-radius: 0px;
+    layout: vertical;
+    cycle: true;
+    lines: 6;
+    fixed-height: true;
+    fixed-columns: true;
+}
+
+element {
+    background-color: transparent;
+    text-color: var(bar-fg);
+    padding: 6px 8px;
+    border-radius: 0px;
+    orientation: horizontal;
+}
+
+element selected {
+    background-color: var(bar-accent);
+    text-color: var(bar-bg0);
+    border: 2px;
+    border-color: var(bar-accent);
+}
+
+element-icon {
+    background-color: transparent;
+    size: 28px;
+    padding: 2px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+button {
+    padding: 8px 14px;
+    background-color: transparent;
+    text-color: var(bar-fg);
+}
+
+button selected {
+    background-color: transparent;
+    text-color: var(bar-accent);
+    border: 0px 0px 2px 0px;
+    border-color: var(bar-accent);
+}
+
+message {
+    background-color: var(bar-bg1);
+    padding: 6px 14px;
+    border-radius: 0px;
+}
+
+textbox {
+    text-color: var(bar-fg);
+    padding: 6px 14px;
+}

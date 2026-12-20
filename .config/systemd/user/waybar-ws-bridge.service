@@ -1,0 +1,14 @@
+[Unit]
+Description=Mango workspace state bridge for Waybar
+Documentation=file:%h/.config/waybar/scripts/ws-bridge
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.config/waybar/scripts/ws-bridge
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

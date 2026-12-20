@@ -1,0 +1,46 @@
+/* Gruvbox Dark — mapped onto mechabar's catppuccin-style palette */
+
+/* Palette */
+@define-color rosewater    #ebdbb2;
+@define-color flamingo     #d65d0e;
+@define-color pink         #b16286;
+@define-color mauve        #b16286;
+@define-color red          #cc241d;
+@define-color maroon       #cc241d;
+@define-color peach        #d65d0e;
+@define-color yellow       #d79921;
+@define-color green        #98971a;
+@define-color teal         #689d6a;
+@define-color sky          #8ec07c;
+@define-color sapphire     #83a598;
+@define-color blue         #458588;
+@define-color lavender     #8ec07c;
+@define-color text         #ebdbb2;
+@define-color subtext1     #d5c4a1;
+@define-color subtext0     #bdae93;
+@define-color overlay2     #665c54;
+@define-color overlay1     #504945;
+@define-color overlay0     #504945;
+@define-color surface2     #3c3836;
+@define-color surface1     #32302f;
+@define-color surface0     #32302f;
+@define-color base         #282828;
+@define-color mantle       #222222;
+@define-color crust        #1d2021;
+
+/* Base colors */
+@define-color accent       @sky;
+@define-color fg           @text;
+@define-color bg_0         @crust;
+@define-color bg_1         @mantle;
+@define-color bg_2         @base;
+@define-color bg_3         @surface2;
+@define-color border       @subtext0;
+@define-color shadow       shade(@bg_0, 0.75);
+
+/* States */
+@define-color warning      @yellow;
+@define-color critical     @red;
+@define-color charging     @green;
+@define-color bg_alt       @overlay1;
+@define-color fg_alt       alpha(@fg, 0.75);

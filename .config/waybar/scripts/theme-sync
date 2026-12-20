@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+# Generate ~/.config/waybar/theme.css from the live GTK theme.
+set -uo pipefail
+
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
+OUT="$CONFIG_DIR/theme.css"
+
+hex_to_rgb() {
+    local h="${1#\#}"
+    printf '%d %d %d' "$((16#${h:0:2}))" "$((16#${h:2:2}))" "$((16#${h:4:2}))"
+}
+
+rgb_to_hex() {
+    printf '#%02x%02x%02x' "$1" "$2" "$3"
+}
+
+# blend <fg> <bg> <percent-of-fg> (0 = bg, 100 = fg)
+blend() {
+    local fr fg fb br bg bb
+    read -r fr fg fb <<<"$(hex_to_rgb "$1")"
+    read -r br bg bb <<<"$(hex_to_rgb "$2")"
+    rgb_to_hex \
+        $(((fr * $3 + br * (100 - $3)) / 100)) \
+        $(((fg * $3 + bg * (100 - $3)) / 100)) \
+        $(((fb * $3 + bb * (100 - $3)) / 100))
+}
+
+toward() {
+    blend "$2" "$1" "$3"
+}
+
+luminance() {
+    local r g b
+    read -r r g b <<<"$(hex_to_rgb "$1")"
+    awk -v r="$r" -v g="$g" -v b="$b" 'BEGIN {
+        f = 255
+        r = r / f; g = g / f; b = b / f
+        r = (r <= 0.03928) ? r / 12.92 : ((r + 0.055) / 1.055) ^ 2.4
+        g = (g <= 0.03928) ? g / 12.92 : ((g + 0.055) / 1.055) ^ 2.4
+        b = (b <= 0.03928) ? b / 12.92 : ((b + 0.055) / 1.055) ^ 2.4
+        printf "%.4f", 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }'
+}
+
+is_light() {
+    awk -v l="$(luminance "$1")" 'BEGIN { exit !(l > 0.5) }'
+}
+
+gtk_theme_from_ini() {
+    local ini="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/settings.ini"
+    [[ -f $ini ]] && sed -n 's/^gtk-theme-name=//p' "$ini" | head -1
+}
+
+gtk_theme_from_xsettings() {
+    local f="${XDG_CONFIG_HOME:-$HOME/.config}/xsettingsd/xsettingsd.conf"
+    [[ -f $f ]] && sed -n 's/^Net\/ThemeName[[:space:]]*"\(.*\)"/\1/p' "$f" | head -1
+}
+
+gtk_theme_from_gsettings() {
+    command -v gsettings >/dev/null 2>&1 || return
+    gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'"
+}
+
+detect_theme() {
+    local name
+    name=$(gtk_theme_from_gsettings)
+    [[ -z $name ]] && name=$(gtk_theme_from_ini)
+    [[ -z $name ]] && name=$(gtk_theme_from_xsettings)
+    printf '%s' "${name:-Adwaita}"
+}
+
+color_scheme() {
+    local s
+    s=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | tr -d "'")
+    printf '%s' "${s:-prefer-dark}"
+}
+
+theme_css() {
+    local name="$1" dir f
+    for dir in "$HOME/.themes/$name" "/usr/share/themes/$name"; do
+        for f in "$dir/gtk-3.0/gtk.css" "$dir/gtk-3.0/gtk-dark.css" "$dir/gtk-3.20/gtk.css"; do
+            if [[ -f $f ]]; then
+                printf '%s' "$f"
+                return 0
+            fi
+        done
+    done
+    return 1
+}
+
+# Read @define-color KEY from a GTK stylesheet, following one alias.
+read_color() {
+    local css="$1" key="$2" raw
+    raw=$(sed -n "s/^@define-color[[:space:]]\+$key[[:space:]]\+\([^;]*\);.*/\1/p" "$css" | head -1)
+    if [[ $raw == @* ]]; then
+        raw=$(sed -n "s/^@define-color[[:space:]]\+${raw#@}[[:space:]]\+\([^;]*\);.*/\1/p" "$css" | head -1)
+    fi
+    [[ $raw =~ ^#[0-9a-fA-F]{6}$ ]] && printf '%s' "$raw"
+}
+
+write_palette() {
+    local name="$1" css="$2"
+    local bg fg base accent good warning urgent
+    bg=$(read_color "$css" theme_bg_color)
+    fg=$(read_color "$css" theme_fg_color)
+    accent=$(read_color "$css" theme_selected_bg_color)
+    good=$(read_color "$css" success_color)
+    warning=$(read_color "$css" warning_color)
+    urgent=$(read_color "$css" error_color)
+
+    bg=${bg:-#1e1e2e}
+    fg=${fg:-#cdd6f4}
+    accent=${accent:-#89b4fa}
+    good=${good:-#a6e3a1}
+    warning=${warning:-#f9e2af}
+    urgent=${urgent:-#f38ba8}
+
+    if [[ $(color_scheme) == prefer-light ]] && ! is_light "$bg"; then
+        bg=#eff1f5
+        fg=#4c4f69
+        accent=#1e66f5
+        good=#40a02b
+        warning=#df8e1d
+        urgent=#d20f39
+    fi
+
+    if [[ $(luminance "$accent") == 0.0000 ]] || [[ $accent == "$bg" ]]; then
+        accent=$(toward "$fg" "#ffffff" 60)
+    fi
+
+    if [[ $name == Nordic ]] && ! is_light "$bg"; then
+        bg=#2e3440
+    fi
+
+    local dark=1
+    is_light "$bg" && dark=0
+
+    local bg_alt bg_alt2 border fg_dim
+    if ((dark)); then
+        bg_alt=$(toward "$bg" "#ffffff" 8)
+        bg_alt2=$(toward "$bg" "#ffffff" 15)
+        border=$(toward "$bg" "#ffffff" 18)
+        fg_dim=$(blend "$fg" "$bg" 60)
+    else
+        bg_alt=$(toward "$bg" "#000000" 6)
+        bg_alt2=$(toward "$bg" "#000000" 12)
+        border=$(toward "$bg" "#000000" 16)
+        fg_dim=$(blend "$fg" "$bg" 65)
+    fi
+
+    local on_accent="$bg"
+    is_light "$accent" || on_accent="#ffffff"
+
+    local icon_volume icon_network icon_bluetooth
+    case "$name" in
+        Nordic)
+            icon_volume=#b48ead
+            icon_bluetooth=#88c0d0
+            icon_network=#8fbcbb
+            good=#a3be8c
+            warning=#ebcb8b
+            urgent=#bf616a
+            accent=#88c0d0
+            ;;
+        *)
+            icon_volume=#bb9af7
+            icon_bluetooth=#2ac3de
+            icon_network=#7dcfff
+            ;;
+    esac
+
+    cat >"$OUT" <<EOF
+/* Generated by scripts/theme-sync from the GTK theme "$name". */
+
+@define-color bar_bg        $bg;
+@define-color bar_bg_alt    $bg_alt;
+@define-color bar_bg_alt2   $bg_alt2;
+@define-color bar_border    $border;
+@define-color bar_fg        $fg;
+@define-color bar_fg_dim    $fg_dim;
+@define-color bar_accent    $accent;
+@define-color bar_on_accent $on_accent;
+@define-color bar_good      $good;
+@define-color bar_warning   $warning;
+@define-color bar_urgent    $urgent;
+@define-color bar_icon_volume    $icon_volume;
+@define-color bar_icon_bluetooth $icon_bluetooth;
+@define-color bar_icon_network   $icon_network;
+EOF
+}
+
+sync_once() {
+    local name css
+    name=$(detect_theme)
+    if ! css=$(theme_css "$name"); then
+        name="Adwaita"
+        css=$(theme_css "$name") || {
+            echo "theme-sync: no gtk.css found for theme '$name'" >&2
+            return 1
+        }
+    fi
+
+    write_palette "$name" "$css"
+    # Waybar watches style.css, not its imports.
+    touch "$CONFIG_DIR/style.css" 2>/dev/null
+    printf 'theme-sync: %s\n' "$name"
+}
+
+mkdir -p "$CONFIG_DIR"
+sync_once

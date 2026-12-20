@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Open a Bluetooth TUI in a floating foot window.
+set -uo pipefail
+
+pick() {
+    local name cargo_bin
+    for name in "$@"; do
+        if command -v "$name" >/dev/null 2>&1; then
+            command -v "$name"
+            return 0
+        fi
+        cargo_bin="${CARGO_HOME:-$HOME/.cargo}/bin/$name"
+        if [[ -x $cargo_bin ]]; then
+            printf '%s' "$cargo_bin"
+            return 0
+        fi
+    done
+    return 1
+}
+
+tui=$(pick bluetui bluetuith bluer bluetoothctl) || {
+    notify-send "Bluetooth" "No Bluetooth TUI found" --icon network-bluetooth
+    exit 1
+}
+
+[[ ${1:-} == "--print" ]] && { printf '%s\n' "$tui"; exit 0; }
+
+exec foot --app-id=waybar-tui --title="Bluetooth" -e "$tui"
