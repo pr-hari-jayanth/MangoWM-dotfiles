@@ -1,9 +1,7 @@
 # SDDM
 
 This MangoWM config uses [SilentSDDM](https://github.com/uiriansan/SilentSDDM)
-with its Catppuccin Mocha preset. `silent-mocha.patch` selects that preset,
-keeps the password field compact, and caps automatic HiDPI scaling at 1.0 so
-the greeter stays balanced across the laptop panel and external monitor.
+with its Catppuccin Mocha preset. `silent-mocha.patch` selects that preset.
 
 ## Apply the config
 
