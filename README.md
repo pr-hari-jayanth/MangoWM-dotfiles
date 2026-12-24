@@ -21,3 +21,8 @@ systemctl --user enable --now waybar-ws-bridge.service
 Log out and back in so the shell and GTK changes apply. If Waybar or dunst are not running, start them yourself.
 
 The theme, cursor, wallpaper, and night-light scripts are in `~/.config/mango/scripts`.
+
+## SDDM greeter
+
+See [sddm/README.md](sddm/README.md) for the SilentSDDM Catppuccin Mocha
+setup, preview, and install steps.

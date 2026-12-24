@@ -1,0 +1,26 @@
+diff --git a/components/Config.qml b/components/Config.qml
+index 7211f53..b37f179 100644
+--- a/components/Config.qml
++++ b/components/Config.qml
+@@ -15 +15,4 @@ QtObject {
+-        return generalScale * devicePixelRatio;
++        // SDDM creates one greeter per display. Keep HiDPI panels from making
++        // the login controls oversized while leaving regular-density displays
++        // at the configured size.
++        return generalScale * Math.min(devicePixelRatio, 1.0);
+diff --git a/configs/catppuccin-mocha.conf b/configs/catppuccin-mocha.conf
+index 05ee9ee..07de80d 100644
+--- a/configs/catppuccin-mocha.conf
++++ b/configs/catppuccin-mocha.conf
+@@ -91,2 +91,2 @@ margin = 10
+-width = 200
+-height = 30
++width = 170
++height = 28
+diff --git a/metadata.desktop b/metadata.desktop
+index 01503bc..2307582 100644
+--- a/metadata.desktop
++++ b/metadata.desktop
+@@ -16 +16 @@ QtVersion=6
+-ConfigFile=configs/default.conf
++ConfigFile=configs/catppuccin-mocha.conf
